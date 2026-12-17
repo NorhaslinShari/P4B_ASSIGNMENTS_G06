@@ -197,7 +197,10 @@ class ExpressionDataset:
 
     def to_csv(self, path) -> Path:
         """Write the table to a CSV file (no index column); parent folders are created."""
-        raise NotImplementedError("TODO: implement to_csv")
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.table.to_csv(path, index=False)
+        return path
 
 
 def counts_to_dataset(counts: pd.DataFrame) -> ExpressionDataset:

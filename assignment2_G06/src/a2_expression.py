@@ -89,43 +89,83 @@ class ExpressionDataset:
     def __init__(
         self, table: pd.DataFrame, *, scale: str = "raw", cleaning_log: dict | None = None
     ):
-        raise NotImplementedError("TODO: implement __init__")
+        if not isinstance(table, pd.DataFrame):
+            raise TypeError("table must be a pandas DataFrame")
+
+        if "sample" not in table.columns or "condition" not in table.columns:
+            raise ValueError("table must contain 'sample' and 'condition' columns")
+
+        genes = gene_columns(table)
+        if not genes:
+            raise ValueError("table must contain at least one gene column")
+
+        if len(table) < 1:
+            raise ValueError("table must contain at least one sample")
+
+        if table["sample"].isna().any():
+            raise ValueError("sample ids must not be missing")
+        if (table["sample"].astype(str).str.strip() == "").any():
+            raise ValueError("sample ids must not be empty")
+        if not table["sample"].is_unique:
+            raise ValueError("sample ids must be unique")
+
+        if not table["condition"].isin(CONDITIONS).all():
+            raise ValueError("conditions must be 'control' or 'treated'")
+
+        for col in genes:
+            if not pd.api.types.is_numeric_dtype(table[col]):
+                raise ValueError(f"gene column {col!r} must be numeric")
+            if table[col].isna().any():
+                raise ValueError(f"gene column {col!r} must not contain missing values")
+
+        if scale not in SCALES:
+            raise ValueError(f"scale must be one of {SCALES}")
+        if scale not in SIGNED_SCALES and (table[genes] < 0).any().any():
+            raise ValueError("gene values cannot be negative for this scale")
+
+        self._table = table.copy(deep=True)
+        self._scale = scale
+        self._log = dict(cleaning_log) if cleaning_log is not None else {}
 
     @classmethod
     def from_raw(cls, raw: pd.DataFrame) -> "ExpressionDataset":
         """Clean a raw table with clean_expression and keep the cleaning log."""
-        raise NotImplementedError("TODO: implement from_raw")
+        cleaned, log = clean_expression(raw)
+        return cls(cleaned, scale="raw", cleaning_log=log)
 
     @property
     def table(self) -> pd.DataFrame:
         """A copy of the table, so callers cannot change the dataset by accident."""
-        raise NotImplementedError("TODO: implement table")
+        return self._table.copy(deep=True)
 
     @property
     def samples(self) -> list[str]:
-        raise NotImplementedError("TODO: implement samples")
+        return self._table["sample"].tolist()
 
     @property
     def genes(self) -> list[str]:
-        raise NotImplementedError("TODO: implement genes")
+        return gene_columns(self._table)
 
     @property
     def scale(self) -> str:
-        raise NotImplementedError("TODO: implement scale")
+        return self._scale
 
     @property
     def cleaning_log(self) -> dict:
-        raise NotImplementedError("TODO: implement cleaning_log")
+        return dict(self._log)
 
     def __len__(self) -> int:
-        raise NotImplementedError("TODO: implement __len__")
+        return len(self._table)
 
     def __repr__(self) -> str:
-        raise NotImplementedError("TODO: implement __repr__")
+        return (
+            f"ExpressionDataset(samples={len(self)}, "
+            f"genes={len(self.genes)}, scale={self._scale!r})"
+        )
 
     def matrix(self) -> np.ndarray:
         """Float array with one row per gene and one column per sample (a copy)."""
-        raise NotImplementedError("TODO: implement matrix")
+        return self._table[self.genes].to_numpy(dtype=float).T.copy()
 
     def _rebuild(self, values: np.ndarray, scale: str) -> "ExpressionDataset":
         table = self.table
@@ -166,7 +206,14 @@ class ExpressionDataset:
             ValueError: if metadata has no 'sample' column, repeats a sample id, or lacks a
                 sample of the dataset.
         """
-        raise NotImplementedError("TODO: implement with_metadata")
+        if "sample" not in metadata.columns:
+            raise ValueError("metadata must contain a 'sample' column")
+        if not metadata["sample"].is_unique:
+            raise ValueError("metadata must not repeat sample ids")
+        if not set(self.samples).issubset(set(metadata["sample"])):
+            raise ValueError("metadata is missing a sample from the dataset")
+
+        return self._table.merge(metadata, on="sample", how="left", validate="one_to_one")
 
     def group_summary(
         self, by: str = "condition", metadata: pd.DataFrame | None = None
@@ -179,7 +226,19 @@ class ExpressionDataset:
         Raises:
             ValueError: if `by` cannot be found.
         """
-        raise NotImplementedError("TODO: implement group_summary")
+        if by in self._table.columns:
+            df = self._table
+        else:
+            if metadata is None:
+                raise ValueError(f"column {by!r} not found and no metadata provided")
+            df = self.with_metadata(metadata)
+            if by not in df.columns:
+                raise ValueError(f"column {by!r} not found even after merging metadata")
+
+        grouped = df.groupby(by, sort=True)[self.genes]
+        agg = grouped.agg(["mean", "std", "count"])
+        agg.columns = [f"{gene}_{stat}" for gene, stat in agg.columns]
+        return agg.reset_index()
 
     def rank_genes(self, top_n: int | None = None) -> pd.DataFrame:
         """Rank genes by |Welch t| (treated versus control), largest first, ties by gene name.

@@ -6,9 +6,9 @@ Complete this file in the first week, commit it, and do not delete the headings.
 
 ## 1. Group and members
 
-- Group ID: G07
-- Member 1: NORHASLIN BINTI SHARI, A24CS0149, <role for the first two weeks>
-- Member 2: <full name>, <matric number>, <role for the first two weeks>
+- Group ID: G07  
+- Member 1: NORHASLIN BINTI SHARI, A24CS0149, implementer
+- Member 2: <full name>, <matric number>, <role for the first two weeks> 
 - Member 3: <full name>, <matric number>, <role for the first two weeks>
 - Member 4: <full name>, <matric number>, <role for the first two weeks>
 
@@ -20,13 +20,15 @@ before it is merged). Everybody writes code and everybody commits. Roles rotate 
 two weeks. <Write how and when your group rotates the roles.>
 
 ## 3. How we make decisions
-
-<Explain how you decide, for example: we discuss in the weekly meeting, we try to agree, and if we
-cannot agree we vote, and the coordinator breaks a tie. Say where decisions are written down.>
+We discussed in our WhatsApp group. Everyone shared their opinions on how to divide the tasks. After listing the tasks and assigning each member their responsibilities, we all agreed on the task distribution and proceeded to work on our respective parts.
 
 ## 4. Meetings and communication
 
 <Weekly meeting day and time, the chat channel you use, and how quickly a member answers.>
+Meeting day : Middle night 
+Time : 23:59 PM
+Chat Channel : Whatsapp
+All fast reply
 
 ## 5. Rules for Git and for code
 
@@ -34,8 +36,9 @@ cannot agree we vote, and the coordinator breaks a tie. Say where decisions are 
 - Every member makes at least 3 commits of real work. Nobody commits for somebody else.
 - Commit messages say what changed and why. Small commits are better than one big commit.
 - <Add your branch and review rule, for example: no push to main without one reviewer.>
+- norhaslin branch - no push to main without one reviewer
 
-## 6. If someone does not contribute
+## 6. If someone does not contribute  
 
 <Write the steps: a reminder after one week, a group talk, then an email to the lecturer. Say that the
 lecturer will use the commit history and the individual Q&A to adjust marks.>
@@ -48,7 +51,7 @@ explain every line, and signs the log and this contract. We never give an AI too
 
 ## 8. Signatures
 
-- Signed: <full name>, <matric number>, <date>
+- Signed: NORHASLIN BINTI SHARI, A24CS0149, 17 DECEMBER 2026
 - Signed: <full name>, <matric number>, <date>
 - Signed: <full name>, <matric number>, <date>
 - Signed: <full name>, <matric number>, <date>

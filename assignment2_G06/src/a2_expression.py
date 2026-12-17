@@ -54,7 +54,43 @@ class ExpressionDataset:
     def __init__(
         self, table: pd.DataFrame, *, scale: str = "raw", cleaning_log: dict | None = None
     ):
-        raise NotImplementedError("TODO: implement __init__")
+        if not isinstance(table, pd.DataFrame):
+            raise TypeError("table must be a pandas DataFrame")
+
+        if "sample" not in table.columns or "condition" not in table.columns:
+            raise ValueError("table must contain 'sample' and 'condition' columns")
+
+        genes = gene_columns(table)
+        if not genes:
+            raise ValueError("table must contain at least one gene column")
+
+        if len(table) < 1:
+            raise ValueError("table must contain at least one sample")
+
+        if table["sample"].isna().any():
+            raise ValueError("sample ids must not be missing")
+        if (table["sample"].astype(str).str.strip() == "").any():
+            raise ValueError("sample ids must not be empty")
+        if not table["sample"].is_unique:
+            raise ValueError("sample ids must be unique")
+
+        if not table["condition"].isin(CONDITIONS).all():
+            raise ValueError("conditions must be 'control' or 'treated'")
+
+        for col in genes:
+            if not pd.api.types.is_numeric_dtype(table[col]):
+                raise ValueError(f"gene column {col!r} must be numeric")
+            if table[col].isna().any():
+                raise ValueError(f"gene column {col!r} must not contain missing values")
+
+        if scale not in SCALES:
+            raise ValueError(f"scale must be one of {SCALES}")
+        if scale not in SIGNED_SCALES and (table[genes] < 0).any().any():
+            raise ValueError("gene values cannot be negative for this scale")
+
+        self._table = table.copy(deep=True)
+        self._scale = scale
+        self._log = dict(cleaning_log) if cleaning_log is not None else {}
 
     @classmethod
     def from_raw(cls, raw: pd.DataFrame) -> "ExpressionDataset":

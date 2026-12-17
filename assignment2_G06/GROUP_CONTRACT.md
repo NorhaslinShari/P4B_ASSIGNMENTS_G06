@@ -6,7 +6,7 @@ Complete this file in the first week, commit it, and do not delete the headings.
 
 ## 1. Group and members
 
-- Group ID: <for example G07>
+- Group ID: G07
 - Member 1: NORHASLIN BINTI SHARI, A24CS0149, <role for the first two weeks>
 - Member 2: <full name>, <matric number>, <role for the first two weeks>
 - Member 3: <full name>, <matric number>, <role for the first two weeks>

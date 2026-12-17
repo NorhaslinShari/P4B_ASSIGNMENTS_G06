@@ -37,7 +37,7 @@ def clean_expression(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
     Rows stay in file order. The log has the keys rows_in, rows_out, duplicates_removed,
     invalid_removed and missing_filled (all ints).
     """
-    out = raw.copy() #copy original
+    out = raw.copy() #copy originall
 
     log = {"rows_in": len(out), "rows_out": 0,
             "duplicates_removed": 0, "invalid_removed": 0, "missing_filled": 0} #log have 5 keys

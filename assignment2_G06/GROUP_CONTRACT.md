@@ -6,9 +6,9 @@ Complete this file in the first week, commit it, and do not delete the headings.
 
 ## 1. Group and members
 
-- Group ID: <for example G07>
+- Group ID: G06
 - Member 1: NORHASLIN BINTI SHARI, A24CS0149, <role for the first two weeks>
-- Member 2: <full name>, <matric number>, <role for the first two weeks>
+- Member 2: NUREEN FATINI BINTI ZULKEFLI, A24CS0169, implementer
 - Member 3: <full name>, <matric number>, <role for the first two weeks>
 - Member 4: <full name>, <matric number>, <role for the first two weeks>
 
@@ -49,6 +49,6 @@ explain every line, and signs the log and this contract. We never give an AI too
 ## 8. Signatures
 
 - Signed: <full name>, <matric number>, <date>
-- Signed: <full name>, <matric number>, <date>
+- Signed: NUREEN FATINI BINTI ZULKEFLI, A24CS0169, 17 DECEMBER 2026
 - Signed: <full name>, <matric number>, <date>
 - Signed: <full name>, <matric number>, <date>

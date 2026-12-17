@@ -95,38 +95,42 @@ class ExpressionDataset:
     @classmethod
     def from_raw(cls, raw: pd.DataFrame) -> "ExpressionDataset":
         """Clean a raw table with clean_expression and keep the cleaning log."""
-        raise NotImplementedError("TODO: implement from_raw")
+        cleaned, log = clean_expression(raw)
+        return cls(cleaned, scale="raw", cleaning_log=log)
 
     @property
     def table(self) -> pd.DataFrame:
         """A copy of the table, so callers cannot change the dataset by accident."""
-        raise NotImplementedError("TODO: implement table")
+        return self._table.copy(deep=True)
 
     @property
     def samples(self) -> list[str]:
-        raise NotImplementedError("TODO: implement samples")
+        return self._table["sample"].tolist()
 
     @property
     def genes(self) -> list[str]:
-        raise NotImplementedError("TODO: implement genes")
+        return gene_columns(self._table)
 
     @property
     def scale(self) -> str:
-        raise NotImplementedError("TODO: implement scale")
+        return self._scale
 
     @property
     def cleaning_log(self) -> dict:
-        raise NotImplementedError("TODO: implement cleaning_log")
+        return dict(self._log)
 
     def __len__(self) -> int:
-        raise NotImplementedError("TODO: implement __len__")
+        return len(self._table)
 
     def __repr__(self) -> str:
-        raise NotImplementedError("TODO: implement __repr__")
+        return (
+            f"ExpressionDataset(samples={len(self)}, "
+            f"genes={len(self.genes)}, scale={self._scale!r})"
+        )
 
     def matrix(self) -> np.ndarray:
         """Float array with one row per gene and one column per sample (a copy)."""
-        raise NotImplementedError("TODO: implement matrix")
+        return self._table[self.genes].to_numpy(dtype=float).T.copy()
 
     def _rebuild(self, values: np.ndarray, scale: str) -> "ExpressionDataset":
         table = self.table

@@ -21,7 +21,7 @@ CLI_ARGUMENTS = 2
 
 def gene_columns(df: pd.DataFrame) -> list[str]:
     """Names of the gene columns (they start with GENE_PREFIX), in table order."""
-    raise NotImplementedError("TODO: implement gene_columns")
+    return [x for x in df.columns if str(x).startswith(GENE_PREFIX)]
 
 
 def clean_expression(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
@@ -37,8 +37,43 @@ def clean_expression(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
     Rows stay in file order. The log has the keys rows_in, rows_out, duplicates_removed,
     invalid_removed and missing_filled (all ints).
     """
-    raise NotImplementedError("TODO: implement clean_expression")
+    out = raw.copy() #copy originall
 
+    log = {"rows_in": len(out), "rows_out": 0,
+            "duplicates_removed": 0, "invalid_removed": 0, "missing_filled": 0} #log have 5 keys
+    out["sample_id"] = out["sample_id"].str.strip().str.upper() #strip and upper-case sample ids
+    out["condition_label"] = out["condition_label"].str.strip().str.lower() #strip and lower-case condition labels
+
+    gene_cols = gene_columns(out)
+    for gene in gene_cols:
+        out[gene] = pd.to_numeric(out[gene], errors='coerce') #convert gene columns to numbers
+
+    out["_missing"] = out[gene_cols].isna().sum(axis=1) #count missing values per row
+    out["_order"] = range(len(out)) #keep original order
+    before = len(out)
+    out = (
+        out.sort_values(["sample_id", "_missing", "_order"])
+        .drop_duplicates("sample_id", keep="first")
+    )
+    log["duplicates_removed"] = before - len(out) #count duplicates removed
+
+    bad = (out[gene_cols] < 0).any(axis=1) | ~out["condition_label"].isin(CONDITIONS) #find invalid rows
+    log["invalid_removed"] = int(bad.sum()) #count invalid rows
+    out = out[~bad] #drop invalid rows
+
+    log["missing_filled"] = int(out[gene_cols].isna().sum().sum()) #count missing values to fill
+    out[gene_cols] = out[gene_cols].fillna(out[gene_cols].median()) #fill missing values with median
+
+    out = (
+        out.sort_values("_order").drop(columns=["_missing", "_order"]) #restore original order and drop helper columns
+        .reset_index(drop=True)
+    )
+
+    log["rows_out"] = len(out) #count remaining rows
+    return out, {
+        k: log[k]
+        for k in ("rows_in", "rows_out", "duplicates_removed", "invalid_removed", "missing_filled")
+    }
 
 class ExpressionDataset:
     """A validated samples x genes expression table. Instances are never changed after creation.
@@ -162,7 +197,10 @@ class ExpressionDataset:
 
     def to_csv(self, path) -> Path:
         """Write the table to a CSV file (no index column); parent folders are created."""
-        raise NotImplementedError("TODO: implement to_csv")
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.table.to_csv(path, index=False)
+        return path
 
 
 def counts_to_dataset(counts: pd.DataFrame) -> ExpressionDataset:
@@ -178,7 +216,10 @@ def counts_to_dataset(counts: pd.DataFrame) -> ExpressionDataset:
 
 def export_ranking(ranking: pd.DataFrame, path, decimals: int = 4) -> Path:
     """Write a ranking table to CSV: numbers rounded to `decimals`, no index, parents created."""
-    raise NotImplementedError("TODO: implement export_ranking")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    ranking.round(decimals).to_csv(path, index=False)
+    return path
 
 
 def load_params(path) -> dict:

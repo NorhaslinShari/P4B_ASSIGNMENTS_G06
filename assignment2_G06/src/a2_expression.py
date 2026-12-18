@@ -186,6 +186,7 @@ class ExpressionDataset:
 
         cpm_values = values / sample_totals * 1_000_000
         return self._rebuild(cpm_values, scale="cpm")
+
     def log2(self, pseudocount: float = 1.0) -> "ExpressionDataset":
         """log2(value + pseudocount). Needs scale 'raw' or 'cpm'; pseudocount must be > 0."""
         if self._scale not in ("raw", "cpm"):
@@ -197,6 +198,7 @@ class ExpressionDataset:
         values = self.matrix()
         log_values = np.log2(values + pseudocount)
         return self._rebuild(log_values, scale="log2")
+
     def zscore(self) -> "ExpressionDataset":
         """Standardise each gene across samples (population std, ddof=0).
 
@@ -213,6 +215,7 @@ class ExpressionDataset:
         np.divide(values - means, stds, out=z_values, where=stds != 0)
 
         return self._rebuild(z_values, scale="zscore")
+
     def filter_genes(self, min_cpm: float, min_samples: int) -> "ExpressionDataset":
         """Keep genes with CPM >= min_cpm in at least min_samples samples (raw counts needed).
 

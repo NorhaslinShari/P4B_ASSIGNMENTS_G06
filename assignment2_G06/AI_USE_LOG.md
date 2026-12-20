@@ -74,4 +74,37 @@
 - Used in: assignment2_G06/src/a2_expression.py and assignment2_G06/tests/test_visible.py
 
 ## MEMBER 4
+- Student name: HUSNA SAFIYYAH BINTI MUHAMMAD FAROUK
+- Matric no: A24CS0083
+- Group ID: G06
+- AI level: 2
+- Tools cited: OpenAI (2026). ChatGPT (GPT-6). Retrieved 18 December 2026 from https://chatgpt.com
+
+## Declaration (tick exactly one)
+
+- [ ] NIL RETURN: I did not use any generative AI tool for this assessment.
+- [X] I used AI. Every interaction that influenced my work is logged below. The log is true and complete.
+
+## Entry 1 (Husna Safiyyah)
+
+- Date: 19 December 2026
+- Tool: OpenAI (2026). ChatGPT (GPT-6). Retrieved 20 December 2026 from https://chatgpt.com
+- Purpose:Understanding data interpretation concepts
+- Prompt: Explain what "4 samples per group" means in Question 4. Also asked about the difference between genes and samples because I initially thought the four samples referred to gene_A, gene_B, gene_C and gene_D.
+- Output: Explained the difference between genes, samples and groups using examples from my own dataset. Clarified that the counts dataset contains 8 samples, with 4 case samples and 4 control samples.
+- Verified by: Checked counts_matrix.csv and sample_metadata.csv to confirm the sample IDs and group assignments.
+- My change: Used the explanation to understand the dataset structure and correctly interpret the sample size when discussing the reliability of gene expression results.
+- Used in: `docs/interpretation.md`
+
+## Entry 2 (Husna Safiyyah)
+
+- Date: 19 December 2026
+- Tool: OpenAI (2026). ChatGPT (GPT-6). Retrieved 20 December 2026 from https://chatgpt.com
+- Purpose: Understanding statistical concepts and assignment requirements
+- Prompt: Explain the meaning of a large fold change with a small sample size, what a t-statistic represents, why p-values and multiple-testing correction are important, and how sample size affects the reliability of gene rankings. Also asked for clarification on the differences between the cleaned expression dataset and counts dataset.
+- Output:Explained the concepts in simple terms with examples related to my project results. Clarified that a large fold change does not automatically prove statistical significance and that a ranking based on fewer samples may be more sensitive to individual observations.
+- Verified by: Compared the explanations with ranking_counts.csv, ranking_expression.csv and the sample information in sample_metadata.csv.
+- **My change:** Used the explanations to develop my own understanding and write the interpretation in my own words. Organised the discussion according to the assignment questions and included relevant limitations.
+- Used in: docs/interpretation.md
+
 <!-- Copy the whole 'Entry' block for each extra interaction: ## Entry 2, ## Entry 3 ... -->

@@ -48,11 +48,16 @@ ExpressionDataset follows an immutable design, meaning its original data are nev
 
 ## Results and interpretation
 
-<Link to docs/interpretation.md and give the top gene of your counts ranking in one sentence.>
+Our full interpretation is in [docs/interpretation.md](docs/interpretation.md). 
+In the counts ranking (counts, then filter_genes, cpm and log2, then rank_genes), the top gene is TOP_GENE_NAME, with a log2 fold change of TOP_LOG2FC and a Welch t-statistic of TOP_T_STAT (positive means higher in treated). 
+This is a teaching result from synthetic data, not a biological finding.
+
 
 ## Limitations
 
-<At least two honest limitations, for example: four samples per group, synthetic data, no p-values.>
+- **Few samples:** the count matrix has only 4 control and 4 treated samples. A mean of 4 values is unstable, so a large fold change can easily be due to chance.
+- **No p-values and no multiple-testing correction:** rank_genes gives only a log2 fold change and a Welch t-statistic. We test many genes at once, so some genes will look extreme by chance, and the ranking cannot tell us which are 
+- **Simple cleaning and filtering:** missing values are filled with the gene median, and genes are filtered with fixed CPM thresholds from params.json. Different choices such as the pseudocount could change the ranking.
 
 ## Who did what
 

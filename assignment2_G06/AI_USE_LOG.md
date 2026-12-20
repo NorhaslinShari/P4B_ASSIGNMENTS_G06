@@ -104,7 +104,7 @@
 - Prompt: Explain the meaning of a large fold change with a small sample size, what a t-statistic represents, why p-values and multiple-testing correction are important, and how sample size affects the reliability of gene rankings. Also asked for clarification on the differences between the cleaned expression dataset and counts dataset.
 - Output:Explained the concepts in simple terms with examples related to my project results. Clarified that a large fold change does not automatically prove statistical significance and that a ranking based on fewer samples may be more sensitive to individual observations.
 - Verified by: Compared the explanations with ranking_counts.csv, ranking_expression.csv and the sample information in sample_metadata.csv.
-- **My change:** Used the explanations to develop my own understanding and write the interpretation in my own words. Organised the discussion according to the assignment questions and included relevant limitations.
+- My change:Used the explanations to develop my own understanding and write the interpretation in my own words. Organised the discussion according to the assignment questions and included relevant limitations.
 - Used in: docs/interpretation.md
 
 <!-- Copy the whole 'Entry' block for each extra interaction: ## Entry 2, ## Entry 3 ... -->

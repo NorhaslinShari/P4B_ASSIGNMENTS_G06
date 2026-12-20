@@ -24,7 +24,6 @@ We discussed in our WhatsApp group. Everyone shared their opinions on how to div
 
 ## 4. Meetings and communication
 
-<Weekly meeting day and time, the chat channel you use, and how quickly a member answers.>
 Meeting day : Middle night 
 Time : 23:59 PM
 Chat Channel : Whatsapp

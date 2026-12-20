@@ -6,11 +6,11 @@
 ## Group
 
 - Group ID: G06
-- Members: Norhaslin Binti Shari (A24CS0149)>, <full name (matric)>, <full name (matric)>
+- Members: NORHASLIN BINTI SHARI(A24CS0149)>, NUREEN FATINI BINTI ZULKEFLI(A24CS0169), NUR ALIA AISHAH BINTI NAZRI SAKRI(A24CS0152), HUSNA SAFIYYAH BINTI MUHAMMAD FAROUK(A24CS0083)
 
 ## What this project does
 
-<Three or four sentences: what the toolkit cleans, what ExpressionDataset guarantees, what the pipeline writes.>
+This project is about creating a toolkit to clean and analyse gene-expression data using Python, pandas and NumPy. It helps clean messy data by removing duplicate and invalid samples, fixing inconsistent labels and filling in missing values. The ExpressionDataset class makes sure the data is valid and keeps the original data unchanged. The pipeline then processes the data, calculates group summaries, ranks genes and saves six CSV files in the results/ folder.
 
 ## Set up
 
@@ -22,8 +22,14 @@ pip install -r requirements.txt
 
 ## Run
 
-<Write the exact command. The course command is: python src/a2_expression.py data results>
-<List the files that appear in results/ and say what each one contains.>
+The course command is: python src/a2_expression.py data results
+Files that appear in results/ :
+1. cleaned_expression.csv - expression data after removing duplicates, invalid values and filling in missing values.
+2. counts_zscore.csv – Contains the normalised gene-expression counts using z-score, which shows how each gene's values compare across samples.
+3. group_summary_batch.csv – Contains the mean, standard deviation and count of gene-expression values grouped by batch.
+4. ranking_counts.csv – Contains the ranked genes from the count data based on Welch's t-statistic and log2 fold change.
+5. ranking_expression.csv – Contains the ranked genes from the cleaned expression data, comparing treated and control samples.
+6. group_summary.csv – Contains the mean, standard deviation and count of gene-expression values grouped by condition (control and treated).
 
 ## Test and lint
 
@@ -34,7 +40,7 @@ ruff check src
 
 ## Our parameters
 
-Our pseudocount, min_cpm, min_samples and top_n are in data/params.json (<write the values here>).
+Our pseudocount, min_cpm, min_samples and top_n are in data/params.json (1.0, 5000, 8, 7).
 They are read by main() and passed to the methods; they are not typed into the methods.
 
 ## Design

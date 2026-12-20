@@ -5,8 +5,8 @@
 
 ## Group
 
-- Group ID: <your group id>
-- Members: <full name (matric)>, <full name (matric)>, <full name (matric)>
+- Group ID: G06
+- Members: Norhaslin Binti Shari (A24CS0149)>, <full name (matric)>, <full name (matric)>
 
 ## What this project does
 

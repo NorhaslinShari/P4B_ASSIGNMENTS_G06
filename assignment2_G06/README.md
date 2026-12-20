@@ -63,7 +63,10 @@ This is a teaching result from synthetic data, not a biological finding.
 
 | Member | Main contributions | Commits |
 |---|---|---|
-| <name> | <files or methods> | <number> |
+| NORHASLIN | gene_columns(),clean_expression(),export_ranking(), to_csv() | 24 |
+| NUREEN FATINI | with_metadata(),group_summary(), ExpressionDataset class, from_raw, properties,_len_,repr_,matrix | 9 |
+| NUR ALIA AISHAH | rank_genes(), zscore(), cpm(), T4,T5 test| 5 |
+| HUSNA SAFIYYAH | test_a2_expression.py | 5 |
 
 ## AI use
 

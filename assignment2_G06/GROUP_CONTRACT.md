@@ -45,8 +45,7 @@ lecturer will use the commit history and the individual Q&A to adjust marks.>
 
 ## 7. Use of AI tools (see the Assignment 2 brief)
 
-We keep ONE shared AI_USE_LOG.md.<Say who writes the entries, and how you read, run and test AI-suggested code
-before anybody accepts it.> Every member is responsible for the whole submission, including AI use by others, can
+We keep ONE shared AI_USE_LOG.md. Each member writes their own AI use entries in the shared log. Before accepting AI-suggested code, we review and understand the code, run it, and test it using pytest and Ruff to check for errors. We also discuss and verify the suggested changes to ensure they meet the assignment requirements. Every member is responsible for the whole submission, including AI use by others, can
 explain every line, and signs the log and this contract. We never give an AI tool real patient or participant data.
 
 ## 8. Signatures

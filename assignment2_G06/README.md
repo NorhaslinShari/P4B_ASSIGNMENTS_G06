@@ -70,5 +70,4 @@ This is a teaching result from synthetic data, not a biological finding.
 
 ## AI use
 
-<One sentence: see AI_USE_LOG.md. Say what AI was used for and how you checked it.>
-
+See [AI_USE_LOG.md](AI_USE_LOG.md): we used Claude, Microsoft Copilot and ChatGPT to explain concepts and Git steps, review and debug our own code, and draft some methods and tests, and we read, edited and checked everything with ruff, pytest and our own data files before using it.

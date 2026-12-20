@@ -8,12 +8,23 @@
 - Matric no: A24CS0149
 - Group ID: G06
 - AI level: 2 
-- Tools cited: <UTM format, e.g. OpenAI (2026). ChatGPT (GPT-5). Retrieved 12 October 2026 from https://chat.openai.com>
+- Tools cited: Microsoft (2026). Microsoft Copilot (GPT-6 reasoning model). Retrieved 18 DECEMBER 2026 from https://copilot.microsoft.com/
 
 ## Declaration (tick exactly one)
 
-- [/] NIL RETURN: I did not use any generative AI tool for this assessment.
-- [ ] I used AI. Every interaction that influenced my work is logged below. The log is true and complete.
+- [] NIL RETURN: I did not use any generative AI tool for this assessment.
+- [/] I used AI. Every interaction that influenced my work is logged below. The log is true and complete.
+
+## Entry 1 (Haslin)
+
+- Date: 18 DECEMBER 2026 ( 9:25 PM )
+- Tool: Microsoft (2026). Microsoft Copilot (GPT-6 reasoning model). Retrieved 18 DECEMBER 2026 from https://copilot.microsoft.com/
+- Purpose: explain
+- Prompt: can you explain the data cleaning rules, including sample ID formatting, condition labels, missing values, and duplicate sample IDs?
+- Output: AI explained how to use Python and pandas to standardize sample IDs, convert gene expression values into numeric data, and handle missing values.
+- Verified by: use pytest, ask friend to review and use lecturer slides as reference 
+- My change: accept what ai give hint
+- Used in: a2-expression.py
 
 ## MEMBER 2
 - Student name: NUREEN FATINI BINTI ZULKEFLI

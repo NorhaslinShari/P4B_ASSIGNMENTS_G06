@@ -18,6 +18,7 @@ Suggested roles: coordinator (keeps the plan and the issue list), analyst (docs/
 checks of the results), implementer (src/a2_expression.py), tester (tests and ruff), reviewer (reads every change
 before it is merged). Everybody writes code and everybody commits. Roles rotate after the first
 two weeks. <Write how and when your group rotates the roles.>
+- We use spin the wheel to assign who is going to do the tasks
 
 ## 3. How we make decisions
 We discussed in our WhatsApp group. Everyone shared their opinions on how to divide the tasks. After listing the tasks and assigning each member their responsibilities, we all agreed on the task distribution and proceeded to work on our respective parts.

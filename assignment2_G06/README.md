@@ -42,6 +42,8 @@ They are read by main() and passed to the methods; they are not typed into the m
 <Two or three sentences: why ExpressionDataset never changes its data, which methods return a new object, and
 which parts use NumPy and which use pandas.>
 
+ExpressionDataset follows an immutable design, meaning its original data are never modified when an operation is performed. Methods such as with_metadata(), cpm(), log2(), zscore() and filter_genes() return a new ExpressionDataset instead of changing the existing object. Pandas is used for data cleaning, validation, metadata handling and tabular operations, while NumPy is used for numerical calculations such as normalisation, gene filtering and statistical ranking.
+
 ## Results and interpretation
 
 <Link to docs/interpretation.md and give the top gene of your counts ranking in one sentence.>

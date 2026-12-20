@@ -17,7 +17,7 @@ Complete this file in the first week, commit it, and do not delete the headings.
 Suggested roles: coordinator (keeps the plan and the issue list), analyst (docs/interpretation.md and the
 checks of the results), implementer (src/a2_expression.py), tester (tests and ruff), reviewer (reads every change
 before it is merged). Everybody writes code and everybody commits. Roles rotate after the first
-two weeks. <Write how and when your group rotates the roles.>
+two weeks. 
 - We use spin the wheel to assign who is going to do the tasks
 
 Member 1 – NORHASLIN BINTI SHARI (Coordinator): Responsible for organising the project schedule, monitoring task progress, managing the issue list and coordinating communication among group members.
@@ -43,13 +43,9 @@ All fast reply
 - Every member works under their own name: `git config user.name` and `user.email` are set on every machine.
 - Every member makes at least 3 commits of real work. Nobody commits for somebody else.
 - Commit messages say what changed and why. Small commits are better than one big commit.
-- <Add your branch and review rule, for example: no push to main without one reviewer.>
 - norhaslin branch - no push to main without one reviewer
 
 ## 6. If someone does not contribute  
-
-<Write the steps: a reminder after one week, a group talk, then an email to the lecturer. Say that the
-lecturer will use the commit history and the individual Q&A to adjust marks.>
 
 If a member does not contribute to their assigned tasks, the group will follow these steps:
 
